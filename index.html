@@ -2,17 +2,15 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Flug-Check">
-<meta name="theme-color" content="#f2f6f9">
-<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flug-Check · Nürnberg → Rhodos</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<title>Flug-Check · NUE ⇄ RHO</title>
+<meta name="theme-color" content="#2f6f8f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Flug-Check">
 <style>
   :root{
     --bg:#f2f6f9; --card:#ffffff; --ink:#26343f; --muted:#6b7c88;
@@ -22,9 +20,6 @@
   *{box-sizing:border-box; margin:0; padding:0;}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     background:var(--bg); color:var(--ink); padding:24px 16px 48px; line-height:1.45;}
-  @media (display-mode: standalone){
-    body{padding-top:calc(16px + env(safe-area-inset-top)); padding-bottom:calc(48px + env(safe-area-inset-bottom));}
-  }
   .wrap{max-width:760px; margin:0 auto;}
   h1{font-size:1.35rem; font-weight:700; letter-spacing:-.01em;}
   .sub{color:var(--muted); font-size:.9rem; margin-top:4px;}
@@ -75,22 +70,13 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>✈️ Flug-Check <span id="routetitle" style="color:var(--muted); font-weight:400;">Nürnberg (NUE) → Rhodos (RHO)</span></h1>
+  <h1>✈️ Flug-Check <span style="color:var(--muted); font-weight:400;">Nürnberg (NUE) → Rhodos (RHO)</span></h1>
   <div class="sub">Ruhig-Flieger-Dashboard · Höhenwind &amp; Gewitterlage entlang der Route, Wetter an beiden Flughäfen</div>
 
   <div class="card controls">
-    <label>Richtung</label>
-    <select id="dir">
-      <option value="out" selected>Hinflug NUE → RHO</option>
-      <option value="ret">Rückflug RHO → NUE</option>
-    </select>
     <label>Flugtag</label>
-    <select id="day">
-      <option value="0">Heute</option>
-      <option value="1" selected>Morgen</option>
-      <option value="2">Übermorgen</option>
-    </select>
-    <label>Abflug ca. <span id="tzhint">(deutsche Zeit)</span></label>
+    <select id="day"></select>
+    <label>Abflug ca.</label>
     <select id="hour"></select>
     <button class="primary" id="reload">Aktualisieren</button>
     <span class="badge" id="reliab"></span>
@@ -105,9 +91,9 @@
   </div>
 
   <div class="card">
-    <h3><span id="routeseq">Route über Alpen · Balkan · Nordgriechenland · Ägäis</span> <span class="badge">~3 h 45 Flugzeit</span></h3>
+    <h3>Route über Alpen · Balkan · Nordgriechenland · Ägäis <span class="badge">~3 h 45 Flugzeit</span></h3>
     <div class="strip" id="strip"></div>
-    <div class="striplabels" id="striplabels"><span>NUE Start</span><span>Alpen</span><span>Balkan</span><span>Nordgriechenl.</span><span>Ägäis</span><span>RHO Landung</span></div>
+    <div class="striplabels"><span>NUE Start</span><span>Alpen</span><span>Balkan</span><span>Nordgriechenl.</span><span>Ägäis</span><span>RHO Landung</span></div>
     <div class="legend">
       <span><i style="background:var(--g0)"></i>ruhig</span>
       <span><i style="background:var(--g1)"></i>leicht wackelig</span>
@@ -120,27 +106,27 @@
   <div class="card" id="sigcard">
     <h3>Offizielle Warnlage entlang der Route <span class="badge">NOAA / Aviation Weather Center</span></h3>
     <div id="sigbody" style="margin-top:10px;"><span class="sigpending">Lade amtliche SIGMET-Warnungen …</span></div>
-    <div class="note">SIGMETs sind amtliche Kurzfrist-Warnungen der Flugwetterdienste (Turbulenz, Gewitter, Leewellen) – sie gelten jeweils nur ca. 4 Stunden im Voraus. Aussagekräftig also vor allem <b>am Flugtag</b>; für morgen/übermorgen einfach dann nochmal aktualisieren. Quelle: aviationweather.gov (NOAA, gemeinfrei &amp; kostenlos).</div>
+    <div class="note">SIGMETs sind amtliche Kurzfrist-Warnungen der Flugwetterdienste (Turbulenz, Gewitter, Leewellen) – sie gelten jeweils nur ca. 4 Stunden im Voraus. Aussagekräftig also vor allem <b>am Flugtag</b>; für spätere Tage einfach dann nochmal aktualisieren. Quelle: aviationweather.gov (NOAA, gemeinfrei &amp; kostenlos).</div>
   </div>
 
   <div class="grid">
     <div class="card apt">
-      <h3 id="dep-title">🛫 Nürnberg — Start</h3>
-      <div class="big" id="dep-emoji">…</div>
-      <div class="meta" id="dep-desc"></div>
+      <h3>🛫 Nürnberg — Start</h3>
+      <div class="big" id="nue-emoji">…</div>
+      <div class="meta" id="nue-desc"></div>
       <div style="margin-top:10px;">
-        <div class="kv"><span>Wind am Boden</span><span id="dep-wind">–</span></div>
-        <div class="kv"><span>Böen</span><span id="dep-gust">–</span></div>
+        <div class="kv"><span>Wind am Boden</span><span id="nue-wind">–</span></div>
+        <div class="kv"><span>Böen</span><span id="nue-gust">–</span></div>
       </div>
     </div>
     <div class="card apt">
-      <h3 id="arr-title">🛬 Rhodos — Landung <span class="badge">Ortszeit +1 h</span></h3>
-      <div class="big" id="arr-emoji">…</div>
-      <div class="meta" id="arr-desc"></div>
+      <h3>🛬 Rhodos — Landung <span class="badge">Ortszeit +1 h</span></h3>
+      <div class="big" id="rho-emoji">…</div>
+      <div class="meta" id="rho-desc"></div>
       <div style="margin-top:10px;">
-        <div class="kv"><span>Wind am Boden</span><span id="arr-wind">–</span></div>
-        <div class="kv"><span>Böen</span><span id="arr-gust">–</span></div>
-        <div class="kv"><span id="arr-crosslabel">Seitenwind auf Bahn 07/25</span><span id="arr-cross">–</span></div>
+        <div class="kv"><span>Wind am Boden</span><span id="rho-wind">–</span></div>
+        <div class="kv"><span>Böen</span><span id="rho-gust">–</span></div>
+        <div class="kv"><span>Seitenwind auf Bahn 07/25</span><span id="rho-cross">–</span></div>
       </div>
     </div>
   </div>
@@ -164,11 +150,8 @@
 </div>
 
 <script>
-const AP={
-  nue:{name:'Nürnberg', code:'NUE', ll:[49.4987,11.0669], rwy:[100,280], rwyName:'10/28', tz:''},
-  rho:{name:'Rhodos',   code:'RHO', ll:[36.4054,28.0862], rwy:[65,245],  rwyName:'07/25', tz:'Ortszeit +1 h'}
-};
-const FLIGHT_H=3.75, N=7;
+const NUE=[49.4987,11.0669], RHO=[36.4054,28.0862];
+const FLIGHT_H=3.75, N=7, RWY=[65,245], DAYS=6; // heute + 5 Tage
 const LVL=[
  {c:'var(--g0)', t:'Ruhig', d:'Kaum Bewegung erwartet – Kaffee bleibt in der Tasse.'},
  {c:'var(--g1)', t:'Leicht wackelig', d:'Ein bisschen Zittern wie auf Kopfsteinpflaster – völlig normal auf dieser Strecke.'},
@@ -190,9 +173,8 @@ function slerp(a,b,f){
   const z=A*Math.sin(la1)+B*Math.sin(la2);
   return [Math.atan2(z,Math.sqrt(x*x+y*y))/r, Math.atan2(y,x)/r];
 }
-// Punkte immer in Richtung NUE→RHO gespeichert; bei Rückflug wird rückwärts gelesen.
-const pts=Array.from({length:N},(_,i)=>slerp(AP.nue.ll,AP.rho.ll,i/(N-1)));
-const corridor=Array.from({length:25},(_,i)=>slerp(AP.nue.ll,AP.rho.ll,i/24));
+const pts=Array.from({length:N},(_,i)=>slerp(NUE,RHO,i/(N-1)));
+const corridor=Array.from({length:25},(_,i)=>slerp(NUE,RHO,i/24));
 
 const NEW='wind_speed_250hPa,wind_speed_300hPa,wind_speed_500hPa,cape,wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code';
 const OLD='windspeed_250hPa,windspeed_300hPa,windspeed_500hPa,cape,windspeed_10m,windgusts_10m,winddirection_10m,weathercode';
@@ -200,7 +182,7 @@ const KEYMAP={wind_speed_250hPa:'windspeed_250hPa',wind_speed_300hPa:'windspeed_
  wind_speed_10m:'windspeed_10m',wind_gusts_10m:'windgusts_10m',wind_direction_10m:'winddirection_10m',weather_code:'weathercode'};
 
 async function fetchPoint(lat,lon){
-  const base=`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&forecast_days=3&timezone=Europe%2FBerlin&hourly=`;
+  const base=`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&forecast_days=${DAYS}&timezone=Europe%2FBerlin&hourly=`;
   let r=await fetch(base+NEW); let j=await r.json();
   if(j.error){ r=await fetch(base+OLD); j=await r.json();
     if(j.error) throw new Error(j.reason||'API-Fehler');
@@ -215,9 +197,20 @@ function lvlOf(jet,cape,shear){
   if(cape>1000) l=Math.min(3,l+1);
   return l;
 }
-function cross(dir,spd,rwy){
-  const d=Math.min(...rwy.map(h=>{let x=Math.abs(dir-h)%360; return x>180?360-x:x;}));
+function cross(dir,spd){
+  const d=Math.min(...RWY.map(h=>{let x=Math.abs(dir-h)%360; return x>180?360-x:x;}));
   return Math.round(spd*Math.sin(d*Math.PI/180));
+}
+function fillDays(){
+  const s=document.getElementById('day'), names=['Heute','Morgen','Übermorgen'];
+  for(let d=0;d<DAYS;d++){
+    const o=document.createElement('option'); o.value=d;
+    const dt=new Date(Date.now()+d*864e5);
+    const label=d<3?names[d]:dt.toLocaleDateString('de-DE',{weekday:'long'});
+    o.textContent=label+' '+dt.toLocaleDateString('de-DE',{day:'numeric',month:'numeric'});
+    if(d===1)o.selected=true;
+    s.appendChild(o);
+  }
 }
 function fillHours(){
   const s=document.getElementById('hour');
@@ -289,31 +282,11 @@ async function loadSigmets(){
 }
 /* --------------------------------------------------------------------------- */
 
-let lastRun=0;
 async function run(){
-  lastRun=Date.now();
-  const dirv=document.getElementById('dir').value;
-  const D=dirv==='out'?AP.nue:AP.rho, A=dirv==='out'?AP.rho:AP.nue;
-
-  // Beschriftungen an Flugrichtung anpassen
-  document.getElementById('routetitle').textContent=D.name+' ('+D.code+') → '+A.name+' ('+A.code+')';
-  document.title='Flug-Check · '+D.code+' → '+A.code;
-  document.getElementById('routeseq').textContent = dirv==='out'
-    ? 'Route über Alpen · Balkan · Nordgriechenland · Ägäis'
-    : 'Route über Ägäis · Nordgriechenland · Balkan · Alpen';
-  document.getElementById('tzhint').textContent = dirv==='out' ? '(deutsche Zeit)' : '(Ortszeit Rhodos)';
-  const labels = dirv==='out'
-    ? ['NUE Start','Alpen','Balkan','Nordgriechenl.','Ägäis','RHO Landung']
-    : ['RHO Start','Ägäis','Nordgriechenl.','Balkan','Alpen','NUE Landung'];
-  document.getElementById('striplabels').innerHTML=labels.map(t=>'<span>'+t+'</span>').join('');
-  document.getElementById('dep-title').innerHTML='🛫 '+D.name+' — Start'+(D.tz?' <span class="badge">'+D.tz+'</span>':'');
-  document.getElementById('arr-title').innerHTML='🛬 '+A.name+' — Landung'+(A.tz?' <span class="badge">'+A.tz+'</span>':'');
-  document.getElementById('arr-crosslabel').textContent='Seitenwind auf Bahn '+A.rwyName;
-
   const day=+document.getElementById('day').value, dep=+document.getElementById('hour').value;
-  // Interne Rechnung in deutscher Zeit (API-Zeitachse). Rhodos-Abflug: Ortszeit −1 h.
-  const bh=dep-(D===AP.rho?1:0);
-  document.getElementById('reliab').textContent = day<=1 ? 'gute Prognosegüte (<36 h)' : 'grobe Tendenz (>36 h)';
+  document.getElementById('reliab').textContent = day<=1 ? 'gute Prognosegüte (<36 h)'
+    : day<=2 ? 'ordentliche Prognose (~3 Tage)'
+    : 'Tendenz ('+day+' Tage im Voraus – Details ändern sich noch)';
   document.getElementById('verdict').textContent='Lade Wetterdaten …';
   document.getElementById('verdicttext').textContent='Einen Moment, ich hole die aktuellen Höhenwinde.';
   loadSigmets();
@@ -321,10 +294,8 @@ async function run(){
     const data=await Promise.all(pts.map(p=>fetchPoint(p[0],p[1])));
     const strip=document.getElementById('strip'); strip.innerHTML='';
     let maxL=0, maxCape=0;
-    for(let i=0;i<N;i++){
-      const h=data[dirv==='out'?i:N-1-i]; // Segment i entlang der tatsächlichen Flugrichtung
-      let idx=day*24+bh+Math.round(i*FLIGHT_H/(N-1));
-      idx=Math.min(Math.max(idx,0),h.time.length-1);
+    data.forEach((h,i)=>{
+      let idx=day*24+dep+Math.round(i*FLIGHT_H/(N-1)); idx=Math.min(idx,h.time.length-1);
       const jet=Math.max(h.wind_speed_250hPa[idx]??0,h.wind_speed_300hPa[idx]??0);
       const v500=(h.wind_speed_500hPa&&h.wind_speed_500hPa[idx]!=null)?h.wind_speed_500hPa[idx]:null;
       const shear=v500!=null?Math.max(0,jet-v500)/4.6:null; // ~4,6 km zwischen 500 u. 250 hPa
@@ -334,13 +305,13 @@ async function run(){
       seg.style.background=LVL[l].c;
       seg.title=`Höhenwind ~${Math.round(jet)} km/h`+(shear!=null?` · Windscherung ~${Math.round(shear)} km/h pro km`:'');
       strip.appendChild(seg);
-    }
-    setAmpel(maxL);
+    });
+    setAmpel(maxL, day>=3?' Hinweis: Auf '+day+' Tage ist das eine Tendenz – näher am Flugtag nochmal aktualisieren.':'');
     document.getElementById('gewitter').textContent = maxCape>1500
       ? '⚡ Erhöhte Gewitterneigung entlang der Route – solche Zellen werden großräumig umflogen, ggf. etwas längere Flugzeit.'
       : maxCape>800 ? '⛅ Etwas Quellbewölkung/Schauerneigung möglich – Standard im Sommer über den Bergen.'
       : '✅ Keine nennenswerte Gewitterneigung entlang der Route.';
-    // Flughäfen (dep = Start, arr = Landung)
+    // Airports
     const apt=(h,pre,idx)=>{
       const wc=WMO[h.weather_code[idx]]||['🌡️','–'];
       document.getElementById(pre+'-emoji').textContent=wc[0];
@@ -349,12 +320,11 @@ async function run(){
       document.getElementById(pre+'-gust').textContent=Math.round(h.wind_gusts_10m[idx])+' km/h';
       return h;
     };
-    const hD=data[dirv==='out'?0:N-1], hA=data[dirv==='out'?N-1:0];
-    apt(hD,'dep',Math.min(Math.max(day*24+bh,0),71));
-    const aIdx=Math.min(day*24+bh+4,71);
-    apt(hA,'arr',aIdx);
-    const cw=cross(hA.wind_direction_10m[aIdx],hA.wind_speed_10m[aIdx],A.rwy);
-    document.getElementById('arr-cross').textContent=cw+' km/h '+(cw<25?'(entspannt)':cw<45?'(normal, Piloten-Alltag)':'(sportlich, aber weit unter Limit)');
+    apt(data[0],'nue',Math.min(day*24+dep,data[0].time.length-1));
+    const aIdx=Math.min(day*24+dep+4,data[N-1].time.length-1);
+    const hR=apt(data[N-1],'rho',aIdx);
+    const cw=cross(hR.wind_direction_10m[aIdx],hR.wind_speed_10m[aIdx]);
+    document.getElementById('rho-cross').textContent=cw+' km/h '+(cw<25?'(entspannt)':cw<45?'(normal, Piloten-Alltag)':'(sportlich, aber weit unter Limit)');
     document.getElementById('stand').textContent='Datenstand: '+new Date().toLocaleString('de-DE')+' · Quellen: Open-Meteo (Höhenwind 250/300/500 hPa, CAPE) + NOAA Aviation Weather Center (SIGMET) · Zeiten in deutscher Zeit';
   }catch(e){
     setAmpel(0); document.getElementById('dot').style.background='#cfd9e0';
@@ -362,13 +332,11 @@ async function run(){
     document.getElementById('verdicttext').textContent='Später nochmal „Aktualisieren“ drücken – oder direkt bei turbli schauen (Button unten).';
   }
 }
+fillDays();
 fillHours();
 document.getElementById('reload').onclick=run;
 document.getElementById('day').onchange=run;
 document.getElementById('hour').onchange=run;
-document.getElementById('dir').onchange=run;
-// Als Home-Bildschirm-App: beim Zurückkehren automatisch auffrischen (wenn älter als 15 min)
-document.addEventListener('visibilitychange',()=>{ if(!document.hidden && Date.now()-lastRun>15*60*1000) run(); });
 run();
 </script>
 </body>
